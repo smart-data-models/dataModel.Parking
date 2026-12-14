@@ -1,52 +1,243 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OffStreetParking: 
-      $ref: "https://smart-data-models.github.io/dataModel.Parking/OffStreetParking/model.yaml#/OffStreetParking"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Parking/OffStreetParking/swagger.yaml
 info:
-  description:  |
-    Off street parking
   title: OffStreetParking
-  version: "0.1.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OffStreetParking
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Parking/OffStreetParking/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Parking/OffStreetParking/examples/example-normalized.jsonld"
+  description: Off street parking
+  version: 0.1.3
+externalDocs:
+  description: OffStreetParking data model
+  url: https://github.com/smart-data-models/dataModel.Parking/tree/master/OffStreetParking
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOffStreetParkingEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OffStreetParking
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OffStreetParking'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Parking/OffStreetParking/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OffStreetParking:porto-ParkingLot-23889
+                    type: OffStreetParking
+                    accessModified: '2018-09-21T12:00:00Z'
+                    address:
+                      addressCountry: Portugal
+                      addressLocality: Porto
+                      streetAddress: Rua de Fernandes Tomás
+                      type: PostalAddress
+                    allowedVehicleType:
+                    - car
+                    availableSpotNumber: 132
+                    category:
+                    - underground
+                    - public
+                    - feeCharged
+                    - mediumTerm
+                    - barrierAccess
+                    chargeType:
+                    - temporaryPrice
+                    description: Municipal car park located near the Trindade metro station and the Town Hall
+                    fourWheelerSlots:
+                      availableSpotNumber: 25
+                      totalSpotNumber: 25
+                      occupiedSpotNumber: 0
+                    layout:
+                    - multiLevel
+                    location:
+                      coordinates:
+                      - -8.60961198807
+                      - 41.150691773
+                      type: Point
+                    maximumParkingDuration: PT8H
+                    municipalityInfo:
+                      district: Bangalore Urban
+                      ulbName: BMC
+                      cityId: '23'
+                      wardId: '23'
+                      stateName: Karnataka
+                      cityName: Bangalore
+                      zoneName: South
+                      wardName: Bangalore Urban
+                      zoneId: '2'
+                      wardNum: 4
+                    name: Parque de estacionamento Trindade
+                    observationDateTime: '2021-03-11T15:51:02Z'
+                    occupancy: 0.68
+                    occupancyModified: '2018-09-21T12:00:00Z'
+                    occupiedSpotNumber: 282
+                    outOfServiceSlotNumber: 0
+                    parkingSiteId: P2
+                    requiredPermit: []
+                    totalSpotNumber: 414
+                    twoWheelerSlots:
+                      availableSpotNumber: 20
+                      totalSpotNumber: 20
+                      occupiedSpotNumber: 0
+                    unclassifiedSlots:
+                      availableSpotNumber: 0
+                      totalSpotNumber: 0
+                      occupiedSpotNumber: 0
+                    vehicleEntranceCount: 28
+                    vehicleExitCount: 12
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Parking/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Parking/OffStreetParking/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OffStreetParking:porto-ParkingLot-23889
+                    type: OffStreetParking
+                    accessModified:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2018-09-21T12:00:00Z'
+                    address:
+                      type: Property
+                      value:
+                        addressLocality: Porto
+                        addressCountry: Portugal
+                        streetAddress: Rua de Fernandes Tomas
+                        type: PostalAddress
+                    allowedVehicleType:
+                      type: Property
+                      value:
+                      - car
+                    availableSpotNumber:
+                      type: Property
+                      value: 132
+                      observedAt: '2018-09-21T12:00:00Z'
+                    category:
+                      type: Property
+                      value:
+                      - underground
+                      - public
+                      - feeCharged
+                      - mediumTerm
+                      - barrierAccess
+                    chargeType:
+                      type: Property
+                      value:
+                      - temporaryPrice
+                    description:
+                      type: Property
+                      value: Municipal car park located near the Trindade metro station and the Town Hall
+                    extCategory:
+                      type: Property
+                      value:
+                      - A
+                    fourWheelerSlots:
+                      type: Property
+                      value:
+                        availableSpotNumber: 25
+                        totalSpotNumber: 25
+                        occupiedSpotNumber: 0
+                    layout:
+                      type: Property
+                      value:
+                      - multiLevel
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.60961198807
+                        - 41.150691773
+                    maximumParkingDuration:
+                      type: Property
+                      value: PT8H
+                    municipalityInfo:
+                      type: Property
+                      value:
+                        district: Bangalore Urban
+                        ulbName: BMC
+                        cityId: '23'
+                        wardId: '23'
+                        stateName: Karnataka
+                        cityName: Bangalore
+                        zoneName: South
+                        wardName: Bangalore Urban
+                        zoneId: '2'
+                        wardNum: 4
+                    name:
+                      type: Property
+                      value: Parque de estacionamento Trindade
+                    observationDateTime:
+                      type: Property
+                      value:
+                        '@type': DateTime
+                        '@value': '2021-03-11T15:51:02Z'
+                    occupancy:
+                      type: Property
+                      value: 0.68
+                    occupancyModified:
+                      type: Property
+                      value: '2018-09-21T12:00:00Z'
+                    occupiedSpotNumber:
+                      type: Property
+                      value: 282
+                    parkingSiteId:
+                      type: Property
+                      value: P2
+                    requiredPermit:
+                      type: Property
+                      value: []
+                    totalSpotNumber:
+                      type: Property
+                      value: 414
+                    twoWheelerSlots:
+                      type: Property
+                      value:
+                        availableSpotNumber: 20
+                        totalSpotNumber: 20
+                        occupiedSpotNumber: 0
+                    unclassifiedSlots:
+                      type: Property
+                      value:
+                        availableSpotNumber: 0
+                        totalSpotNumber: 0
+                        occupiedSpotNumber: 0
+                    vehicleEntranceCount:
+                      type: Property
+                      value: 28
+                    vehicleExitCount:
+                      type: Property
+                      value: 12
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Parking/master/context.jsonld
+components:
+  schemas:
+    OffStreetParking:
+      $ref: https://smart-data-models.github.io/dataModel.Parking/OffStreetParking/model.yaml#/OffStreetParking

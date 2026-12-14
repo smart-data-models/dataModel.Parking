@@ -2,7 +2,7 @@ OffStreetParking:
   description: Off street parking
   properties:
     acceptedPaymentMethod:
-      description: 'Enum:''ByBankTransferInAdvance, ByInvoice, Cash, CheckInAdvance, COD, DirectDebit, GoogleCheckout, PayPal, PaySwarm''. Accepted payment method(s)'
+      description: Enum:'ByBankTransferInAdvance, ByInvoice, Cash, CheckInAdvance, COD, DirectDebit, GoogleCheckout, PayPal, PaySwarm'. Accepted payment method(s)
       items:
         enum:
           - ByBankTransferInAdvance
@@ -31,36 +31,36 @@ OffStreetParking:
       description: The mailing address
       properties:
         addressCountry:
-          description: 'The country. For example, Spain'
+          description: The country. For example, Spain
           type: string
           x-ngsi:
             model: https://schema.org/addressCountry
             type: Property
         addressLocality:
-          description: 'The locality in which the street address is, and which is in the region'
+          description: The locality in which the street address is, and which is in the region
           type: string
           x-ngsi:
             model: https://schema.org/addressLocality
             type: Property
         addressRegion:
-          description: 'The region in which the locality is, and which is in the country'
+          description: The region in which the locality is, and which is in the country
           type: string
           x-ngsi:
             model: https://schema.org/addressRegion
             type: Property
         district:
-          description: 'A district is a type of administrative division that, in some countries, is managed by the local government'
+          description: A district is a type of administrative division that, in some countries, is managed by the local government
           type: string
           x-ngsi:
             type: Property
         postOfficeBoxNumber:
-          description: 'The post office box number for PO box addresses. For example, 03578'
+          description: The post office box number for PO box addresses. For example, 03578
           type: string
           x-ngsi:
             model: https://schema.org/postOfficeBoxNumber
             type: Property
         postalCode:
-          description: 'The postal code. For example, 24004'
+          description: The postal code. For example, 24004
           type: string
           x-ngsi:
             model: https://schema.org/https://schema.org/postalCode
@@ -150,7 +150,7 @@ OffStreetParking:
         type: Property
         units: meters
     category:
-      description: 'Parking site''s category(ies). The purpose of this field is to allow to tag, generally speaking, off street parking entities'
+      description: Parking site's category(ies). The purpose of this field is to allow to tag, generally speaking, off street parking entities
       items:
         enum:
           - barrierAccess
@@ -290,7 +290,7 @@ OffStreetParking:
       type: array
       uniqueItems: true
       x-ngsi:
-        model: ""
+        model: ''
         type: Property
     firstAvailableFloor:
       description: 'Number of the floor closest to the ground which currently has available parking spots. Allowed values: Stories are numbered between -n and n, being 0 ground floor'
@@ -324,7 +324,7 @@ OffStreetParking:
         model: https://schema.org/Text
         type: Property
     highestFloor:
-      description: 'For parking sites with multiple floor levels, highest floor. An integer number. 0 is ground level. Upper floors are positive numbers. Lower floors are negative ones'
+      description: For parking sites with multiple floor levels, highest floor. An integer number. 0 is ground level. Upper floors are positive numbers. Lower floors are negative ones
       type: number
       x-ngsi:
         model: http://schema.org/Number
@@ -345,7 +345,7 @@ OffStreetParking:
             type: Property
       description: Unique identifier of the entity
       x-ngsi:
-        type: Property
+        type: Relationship
     images:
       description: A URL containing a photo of this parking site
       items:
@@ -381,20 +381,26 @@ OffStreetParking:
         model: http://schema.org/Text
         type: Property
     location:
-      description: 'Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon'
+      description: Geojson reference to the item. It can be Point, LineString, Polygon, MultiPoint, MultiLineString or MultiPolygon
       oneOf:
         - description: Geojson reference to the item. Point
           properties:
             bbox:
+              description: BBox of the  Point
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Point
               items:
                 type: number
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Point
@@ -409,11 +415,15 @@ OffStreetParking:
         - description: Geojson reference to the item. LineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the LineString
               items:
                 items:
                   type: number
@@ -421,6 +431,8 @@ OffStreetParking:
                 type: array
               minItems: 2
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - LineString
@@ -435,11 +447,15 @@ OffStreetParking:
         - description: Geojson reference to the item. Polygon
           properties:
             bbox:
+              description: BBox coordinates of the Polygon
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the Polygon
               items:
                 items:
                   items:
@@ -449,6 +465,8 @@ OffStreetParking:
                 minItems: 4
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - Polygon
@@ -463,17 +481,23 @@ OffStreetParking:
         - description: Geojson reference to the item. MultiPoint
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MulitPoint
               items:
                 items:
                   type: number
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPoint
@@ -488,11 +512,15 @@ OffStreetParking:
         - description: Geojson reference to the item. MultiLineString
           properties:
             bbox:
+              description: BBox coordinates of the LineString
               items:
                 type: number
               minItems: 4
               type: array
+              x-ngsi:
+                type: Property
             coordinates:
+              description: Coordinates of the MultiLineString
               items:
                 items:
                   items:
@@ -502,6 +530,8 @@ OffStreetParking:
                 minItems: 2
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiLineString
@@ -521,6 +551,7 @@ OffStreetParking:
               minItems: 4
               type: array
             coordinates:
+              description: Coordinates of the MultiPolygon
               items:
                 items:
                   items:
@@ -532,6 +563,8 @@ OffStreetParking:
                   type: array
                 type: array
               type: array
+              x-ngsi:
+                type: Property
             type:
               enum:
                 - MultiPolygon
@@ -552,7 +585,7 @@ OffStreetParking:
         model: http://schema.org/Number
         type: Property
     maximumAllowedHeight:
-      description: 'Maximum allowed height for vehicles. If there are multiple zones, it will be the minimum height of all the zones'
+      description: Maximum allowed height for vehicles. If there are multiple zones, it will be the minimum height of all the zones
       exclusiveMinimum: 0
       minimum: 0
       type: number
@@ -561,7 +594,7 @@ OffStreetParking:
         type: Property
         units: meters
     maximumAllowedWidth:
-      description: 'Maximum allowed width for vehicles. If there are multiple zones, it will be the minimum width of all the zones'
+      description: Maximum allowed width for vehicles. If there are multiple zones, it will be the minimum width of all the zones
       exclusiveMinimum: 0
       minimum: 0
       type: number
@@ -570,7 +603,7 @@ OffStreetParking:
         type: Property
         units: Meters
     maximumParkingDuration:
-      description: 'Maximum allowed stay at site, on a general basis, encoded as a ISO8601 duration or with any other string relevant for parking.  An empty value or when non present indicates an indefinite duration'
+      description: Maximum allowed stay at site, on a general basis, encoded as a ISO8601 duration or with any other string relevant for parking.  An empty value or when non present indicates an indefinite duration
       type: string
       x-ngsi:
         model: http://schema.org/Text
@@ -734,7 +767,7 @@ OffStreetParking:
               type: Property
         description: Unique identifier of the entity
         x-ngsi:
-          type: Property
+          type: Relationship
       type: array
       x-ngsi:
         type: Property
@@ -796,7 +829,7 @@ OffStreetParking:
           type: string
         - format: uri
           type: string
-      description: 'Parking site identified group(s). A group can correspond to a zone, a complete storey, a group of spots, etc'
+      description: Parking site identified group(s). A group can correspond to a zone, a complete storey, a group of spots, etc
       x-ngsi:
         model: http://schema.org/URL
         type: Relationship
@@ -830,7 +863,7 @@ OffStreetParking:
       x-ngsi:
         type: Property
     reservationType:
-      description: 'he following specified by _ReservationTypeEnum_ of DATEX II version 2.3. Enum:''mandatory, notAvailable, optional, partly'''
+      description: he following specified by _ReservationTypeEnum_ of DATEX II version 2.3. Enum:'mandatory, notAvailable, optional, partly'
       items:
         enum:
           - mandatory
@@ -878,7 +911,7 @@ OffStreetParking:
       x-ngsi:
         type: Property
     source:
-      description: 'A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object'
+      description: A sequence of characters giving the original source of the entity data as a URL. Recommended to be the fully qualified domain name of the source provider, or the URL to the source object
       type: string
       x-ngsi:
         type: Property
@@ -1044,8 +1077,8 @@ OffStreetParking:
     - type
     - location
   type: object
-  x-derived-from: ""
-  x-disclaimer: 'Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2022 Contributors to Smart Data Models Program'
+  x-derived-from: ''
+  x-disclaimer: Redistribution and use in source and binary forms, with or without modification, are permitted  provided that the license conditions are met. Copyleft (c) 2023 Contributors to Smart Data Models Program
   x-license-url: https://github.com/smart-data-models/dataModel.Parking/blob/master/OffStreetParking/LICENSE.md
   x-model-schema: https://smart-data-models.github.io/dataModel.Parking/OffStreetParking/schema.json
   x-model-tags: IUDX

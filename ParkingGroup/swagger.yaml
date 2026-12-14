@@ -1,52 +1,144 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ParkingGroup: 
-      $ref: "https://smart-data-models.github.io/dataModel.Parking/ParkingGroup/model.yaml#/ParkingGroup"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Parking/ParkingGroup/swagger.yaml
 info:
-  description:  |
-    Parking Group 
   title: ParkingGroup
-  version: "0.1.2"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ParkingGroup
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Parking/ParkingGroup/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Parking/ParkingGroup/examples/example-normalized.jsonld"
+  description: 'Parking Group '
+  version: 0.1.2
+externalDocs:
+  description: ParkingGroup data model
+  url: https://github.com/smart-data-models/dataModel.Parking/tree/master/ParkingGroup
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getParkingGroupEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ParkingGroup
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ParkingGroup'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Parking/ParkingGroup/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ParkingGroup:daoiz-velarde-1-5-disabled
+                    type: ParkingGroup
+                    allowedVehicleType: car
+                    availableSpotNumber: 1
+                    category:
+                    - onStreet
+                    - adjacentSpaces
+                    - onlyDisabled
+                    chargeType:
+                    - free
+                    description: Two parking spots reserved for disabled people
+                    location:
+                      coordinates:
+                      - - - -3.80356167695194
+                          - 43.46296641666926
+                        - - -3.803161973253841
+                          - 43.46301091092682
+                        - - -3.803147082548618
+                          - 43.462879859445884
+                        - - -3.803536474744068
+                          - 43.462838666196674
+                        - - -3.80356167695194
+                          - 43.46296641666926
+                      type: Polygon
+                    permitActiveHours:
+                      Monday: 'null'
+                    refParkingSite: urn:ngsi-ld:ParkingSite:daoiz-velarde-1-5
+                    requiredPermit:
+                    - disabledPermit
+                    totalSpotNumber: 2
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Parking/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Parking/ParkingGroup/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ParkingGroup:daoiz-velarde-1-5-disabled
+                    type: ParkingGroup
+                    allowedVehicleType:
+                      type: Property
+                      value: car
+                    availableSpotNumber:
+                      type: Property
+                      value: 1
+                      observedAt: '2018-09-12T12:00:00Z'
+                    category:
+                      type: Property
+                      value:
+                      - onstreet
+                      - adjacentSpaces
+                      - onlyDisabled
+                    chargeType:
+                      type: Property
+                      value:
+                      - free
+                    description:
+                      type: Property
+                      value: Two parking spots reserved for disabled people
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.80356167695194
+                            - 43.46296641666926
+                          - - -3.803161973253841
+                            - 43.46301091092682
+                          - - -3.803147082548618
+                            - 43.462879859445884
+                          - - -3.803536474744068
+                            - 43.462838666196674
+                          - - -3.80356167695194
+                            - 43.46296641666926
+                    permitActiveHours:
+                      type: Property
+                      value: 'null'
+                    refParkingSite:
+                      type: Relationship
+                      object: urn:ngsi-ld:ParkingSite:daoiz-velarde-1-5
+                    requiredPermit:
+                      type: Property
+                      value: disabledPermit
+                    totalSpotNumber:
+                      type: Property
+                      value: 2
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Parking/master/context.jsonld
+components:
+  schemas:
+    ParkingGroup:
+      $ref: https://smart-data-models.github.io/dataModel.Parking/ParkingGroup/model.yaml#/ParkingGroup
