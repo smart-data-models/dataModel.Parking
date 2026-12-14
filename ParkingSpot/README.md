@@ -7,7 +7,7 @@ Version: 0.1.0
 A parking spot is an area well delimited where one vehicle can be parked.
 ### Specification
 
-Link to the [interactive specification](https://swagger.lab.fiware.org/?url=https://smart-data-models.github.io/dataModel.Parking/ParkingSpot/swagger.yaml)
+Link to the [interactive specification](https://smart-data-models.github.io/data-models/swagger-viewer/?url=https://smart-data-models.github.io/dataModel.Parking/ParkingSpot/swagger.yaml)
 
 Link to the [specification](https://github.com/smart-data-models/dataModel.Parking/blob/master/ParkingSpot/doc/spec.md)
 
