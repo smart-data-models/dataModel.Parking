@@ -1,52 +1,187 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    OnStreetParking: 
-      $ref: "https://smart-data-models.github.io/dataModel.Parking/OnStreetParking/model.yaml#/OnStreetParking"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Parking/OnStreetParking/swagger.yaml
 info:
-  description:  |
-    A site, open space zone, on street, (metered or not) with direct access from a road, intended to park vehicles.
   title: OnStreetParking
-  version: "0.1.3"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - OnStreetParking
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Parking/OnStreetParking/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Parking/OnStreetParking/examples/example-normalized.jsonld"
+  description: A site, open space zone, on street, (metered or not) with direct access from a road, intended to park vehicles.
+  version: 0.1.4
+externalDocs:
+  description: OnStreetParking data model
+  url: https://github.com/smart-data-models/dataModel.Parking/tree/master/OnStreetParking
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getOnStreetParkingEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - OnStreetParking
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/OnStreetParking'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Parking/OnStreetParking/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OnStreetParking:santander:daoiz_velarde_1_5
+                    type: OnStreetParking
+                    allowedVehicleType:
+                    - car
+                    areaServed: Zona Centro
+                    availableSpotNumber: 3
+                    category:
+                    - blueZone
+                    - shortTerm
+                    - forDisabled
+                    chargeType:
+                    - temporaryFee
+                    extraSpotNumber: 2
+                    fourWheelerSlots:
+                      availableSpotNumber: 25
+                      totalSpotNumber: 25
+                      occupiedSpotNumber: 0
+                    location:
+                      coordinates:
+                      - - - -3.80356167695194
+                          - 43.46296641666926
+                        - - -3.803161973253841
+                          - 43.46301091092682
+                        - - -3.803147082548618
+                          - 43.462879859445884
+                        - - -3.803536474744068
+                          - 43.462838666196674
+                        - - -3.80356167695194
+                          - 43.46296641666926
+                      type: Polygon
+                    municipalityInfo:
+                      district: Bangalore Urban
+                      ulbName: BMC
+                      cityId: '23'
+                      wardId: '23'
+                      stateName: Karnataka
+                      cityName: Bangalore
+                      zoneName: South
+                      wardName: Bangalore Urban
+                      zoneId: '2'
+                      wardNum: 4
+                    observationDateTime: '2021-03-11T15:51:02Z'
+                    occupiedSpotNumber: 3
+                    parkingSiteId: P2
+                    permitActiveHours:
+                      blueZonePermit: Mo, Tu, We, Th, Fr, Sa 09:00-20:00
+                    refParkingGroup:
+                    - urn:ngsi-ld:ParkingGroup:daoiz-velarde-1-5-main
+                    - urn:ngsi-ld:ParkingGroup:daoiz-velarde-1-5-disabled
+                    requiredPermit:
+                    - blueZonePermit
+                    - disabledPermit
+                    totalSpotNumber: 6
+                    twoWheelerSlots:
+                      availableSpotNumber: 20
+                      totalSpotNumber: 20
+                      occupiedSpotNumber: 0
+                    unclassifiedSlots:
+                      availableSpotNumber: 0
+                      totalSpotNumber: 0
+                      occupiedSpotNumber: 0
+                    '@context':
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Parking/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Parking/OnStreetParking/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:OnStreetParking:santander:daoiz_velarde_1_5
+                    type: OnStreetParking
+                    allowedVehicleType:
+                      type: Property
+                      value:
+                      - car
+                    areaServed:
+                      type: Property
+                      value: Zona Centro
+                    availableSpotNumber:
+                      type: Property
+                      value: 3
+                      observedAt: '2018-09-12T12:00:00Z'
+                    category:
+                      type: Property
+                      value:
+                      - blueZone
+                      - shortTerm
+                      - forDisabled
+                    chargeType:
+                      type: Property
+                      value:
+                      - temporaryFee
+                    extraSpotNumber:
+                      type: Property
+                      value: 2
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Polygon
+                        coordinates:
+                        - - - -3.80356167695194
+                            - 43.46296641666926
+                          - - -3.803161973253841
+                            - 43.46301091092682
+                          - - -3.803147082548618
+                            - 43.462879859445884
+                          - - -3.803536474744068
+                            - 43.462838666196674
+                          - - -3.80356167695194
+                            - 43.46296641666926
+                    occupiedSpotNumber:
+                      type: Property
+                      value: 3
+                      observedAt: '2018-09-12T12:00:00Z'
+                    permitActiveHours:
+                      type: Property
+                      value:
+                        blueZonePermit: Mo, Tu, We, Th, Fr, Sa 09:00-20:00
+                    refParkingGroup:
+                      type: Relationship
+                      object:
+                      - urn:ngsi-ld:ParkingGroup:daoiz-velarde-1-5-main
+                      - urn:ngsi-ld:ParkingGroup:daoiz-velarde-1-5-disabled
+                    requiredPermit:
+                      type: Property
+                      value:
+                      - blueZonePermit
+                      - disabledPermit
+                    totalSpotNumber:
+                      type: Property
+                      value: 6
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Parking/master/context.jsonld
+components:
+  schemas:
+    OnStreetParking:
+      $ref: https://smart-data-models.github.io/dataModel.Parking/OnStreetParking/model.yaml#/OnStreetParking

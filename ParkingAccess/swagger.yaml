@@ -1,52 +1,101 @@
 ---
 # Copyleft (c) 2022 Contributors to Smart Data Models initiative
-# 
-
-
-components:
-  schemas: 
-    ParkingAccess: 
-      $ref: "https://smart-data-models.github.io/dataModel.Parking/ParkingAccess/model.yaml#/ParkingAccess"
+# OpenAPI 3.2.1 description generated from model.yaml. Do not edit by hand.
+openapi: 3.2.1
+$self: https://smart-data-models.github.io/dataModel.Parking/ParkingAccess/swagger.yaml
 info:
-  description:  |
-    Parking Access - TODO: Provide a complete Schema
   title: ParkingAccess
-  version: "0.0.1"
-openapi: "3.0.0"
-
-paths: 
-  /ngsi-ld/v1/entities: 
-    get: 
-      description: "Retrieve a set of entities which matches a specific query from an NGSI-LD system"
-      parameters: 
-        - 
-          in: query
-          name: type
-          required: true
-          schema: 
-            enum: 
-              - ParkingAccess
-            type: string
-      responses: 
-        ? "200"
-        : 
-          content: 
-            application/ld+json: 
-              examples: 
-                keyvalues: 
-                  summary: "Key-Values Pairs"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Parking/ParkingAccess/examples/example.json"
-                normalized: 
-                  summary: "Normalized NGSI-LD"
-                  value: 
-                    - 
-                      $ref: "https://smart-data-models.github.io/dataModel.Parking/ParkingAccess/examples/example-normalized.jsonld"
+  description: 'Parking Access - TODO: Provide a complete Schema'
+  version: 0.0.1
+externalDocs:
+  description: ParkingAccess data model
+  url: https://github.com/smart-data-models/dataModel.Parking/tree/master/ParkingAccess
+tags:
+- name: ngsi-ld
+  summary: NGSI-LD
+  description: NGSI-LD Linked-data Format
+paths:
+  /ngsi-ld/v1/entities:
+    get:
+      operationId: getParkingAccessEntities
+      description: Retrieve a set of entities which matches a specific query from an NGSI-LD system
+      tags:
+      - ngsi-ld
+      parameters:
+      - in: query
+        name: type
+        required: true
+        schema:
+          type: string
+          enum:
+          - ParkingAccess
+      responses:
+        '200':
           description: OK
-      tags: 
-        - ngsi-ld
-tags: 
-  - 
-    description: "NGSI-LD Linked-data Format"
-    name: ngsi-ld
+          content:
+            application/ld+json:
+              schema:
+                type: array
+                items:
+                  anyOf:
+                  - $ref: '#/components/schemas/ParkingAccess'
+                  - description: 'Normalized NGSI-LD entity: every attribute is an object with its NGSI-LD type'
+                    type: object
+                    required:
+                    - id
+                    - type
+              examples:
+                keyvalues:
+                  summary: Key-Values Pairs
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Parking/ParkingAccess/examples/example.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ParkingAccess:accesspoint-trinidade-1
+                    type: ParkingAccess
+                    name: Trinidade main entrance
+                    location:
+                      coordinates:
+                      - -8.60961198807
+                      - 41.150691773
+                      type: Point
+                    category:
+                    - vehicleEntrance
+                    refOffStreetParking: urn:ngsi-ld:OffStreetParking:porto-OffStreetParking-23889
+                    features:
+                    - barrier
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Parking/master/context.jsonld
+                normalized:
+                  summary: Normalized NGSI-LD
+                  description: 'Source: https://smart-data-models.github.io/dataModel.Parking/ParkingAccess/examples/example-normalized.jsonld'
+                  value:
+                  - id: urn:ngsi-ld:ParkingAccess:accesspoint-trinidade-1
+                    type: ParkingAccess
+                    category:
+                      type: Property
+                      value:
+                      - vehicleEntrance
+                    features:
+                      type: Property
+                      value:
+                      - barrier
+                    location:
+                      type: GeoProperty
+                      value:
+                        type: Point
+                        coordinates:
+                        - -8.60961198807
+                        - 41.150691773
+                    name:
+                      type: Property
+                      value: Trinidade main entrance
+                    refOffStreetParking:
+                      type: Relationship
+                      object: urn:ngsi-ld:OffStreetParking:porto-OffStreetParking-23889
+                    '@context':
+                    - https://uri.etsi.org/ngsi-ld/v1/ngsi-ld-core-context.jsonld
+                    - https://raw.githubusercontent.com/smart-data-models/dataModel.Parking/master/context.jsonld
+components:
+  schemas:
+    ParkingAccess:
+      $ref: https://smart-data-models.github.io/dataModel.Parking/ParkingAccess/model.yaml#/ParkingAccess
